@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Быстрое повторение: производные предлоги</title>
+
+  <style>
+    :root {
+      --bg1: #020718;
+      --bg2: #061b32;
+      --cyan: #58f6ff;
+      --amber: #ffbf5c;
+      --text: #f5fbff;
+      --muted: #bad9e8;
+      --shadow: 0 0 28px rgba(88, 246, 255, 0.22);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      min-height: 100%;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 15% 10%, rgba(88, 246, 255, 0.16), transparent 28%),
+        radial-gradient(circle at 85% 20%, rgba(255, 191, 92, 0.14), transparent 30%),
+        radial-gradient(circle at 45% 90%, rgba(255, 123, 110, 0.12), transparent 32%),
+        linear-gradient(135deg, var(--bg1), var(--bg2) 60%, #02040e);
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        radial-gradient(circle, rgba(255,255,255,0.9) 0 1px, transparent 1.4px),
+        radial-gradient(circle, rgba(88,246,255,0.65) 0 1px, transparent 1.5px),
+        radial-gradient(circle, rgba(255,191,92,0.55) 0 1px, transparent 1.4px);
+      background-size: 120px 120px, 180px 180px, 240px 240px;
+      background-position: 0 0, 50px 70px, 100px 30px;
+      opacity: 0.42;
+      animation: stars 22s linear infinite;
+    }
+
+    @keyframes stars {
+      from { transform: translateY(0); }
+      to { transform: translateY(-120px); }
+    }
+
+    .page {
+      width: min(1440px, 100%);
+      margin: 0 auto;
+      padding: 34px 22px 56px;
+      position: relative;
+      z-index: 1;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 26px;
+    }
+
+    .kicker {
+      display: inline-flex;
+      gap: 8px;
+      align-items: center;
+      padding: 8px 16px;
+      margin-bottom: 14px;
+      border: 1px solid rgba(88, 246, 255, 0.35);
+      border-radius: 999px;
+      color: var(--muted);
+      background: rgba(4, 16, 32, 0.6);
+      box-shadow: 0 0 18px rgba(88, 246, 255, 0.15);
+      font-size: 14px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(30px, 5vw, 62px);
+      line-height: 1.05;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      text-shadow:
+        0 0 18px rgba(88, 246, 255, 0.42),
+        0 0 34px rgba(255, 191, 92, 0.18);
+    }
+
+    .subtitle {
+      max-width: 920px;
+      margin: 14px auto 0;
+      color: var(--muted);
+      font-size: clamp(16px, 2vw, 21px);
+      line-height: 1.45;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin: 26px 0 30px;
+    }
+
+    .filter-btn {
+      border: 1px solid rgba(88, 246, 255, 0.35);
+      border-radius: 999px;
+      padding: 10px 16px;
+      color: var(--text);
+      background: rgba(5, 18, 36, 0.72);
+      box-shadow: 0 0 15px rgba(88, 246, 255, 0.12);
+      cursor: pointer;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      transition: 0.2s ease;
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      border-color: rgba(255, 191, 92, 0.85);
+      color: #06101f;
+      background: linear-gradient(135deg, #ffe3a7, #ffb75a);
+      box-shadow: 0 0 24px rgba(255, 191, 92, 0.35);
+      transform: translateY(-1px);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .card {
+      grid-column: span 4;
+      position: relative;
+      min-height: 260px;
+      border: 1px solid rgba(88, 246, 255, 0.32);
+      border-radius: 22px;
+      overflow: hidden;
+      background: rgba(7, 22, 44, 0.72);
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      transform: translateY(0);
+      transition: transform 0.24s ease, box-shadow 0.24s ease, border-color 0.24s ease;
+    }
+
+    .card.wide {
+      grid-column: span 6;
+    }
+
+    .card.video-card {
+      border-color: rgba(255, 191, 92, 0.42);
+      box-shadow: 0 0 28px rgba(255, 191, 92, 0.16);
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(88, 246, 255, 0.85);
+      box-shadow:
+        0 0 28px rgba(88, 246, 255, 0.34),
+        0 12px 34px rgba(0, 0, 0, 0.35);
+    }
+
+    .card.video-card:hover {
+      border-color: rgba(255, 191, 92, 0.95);
+      box-shadow:
+        0 0 30px rgba(255, 191, 92, 0.34),
+        0 12px 34px rgba(0, 0, 0, 0.35);
+    }
+
+    .card img,
+    .video-poster {
+      width: 100%;
+      height: 100%;
+      min-height: 260px;
+      object-fit: cover;
+      display: block;
+      filter: saturate(1.05) contrast(1.03);
+    }
+
+    .video-poster {
+      display: grid;
+      place-items: center;
+      background:
+        radial-gradient(circle at 45% 35%, rgba(88, 246, 255, 0.28), transparent 28%),
+        radial-gradient(circle at 70% 70%, rgba(255, 191, 92, 0.18), transparent 32%),
+        linear-gradient(135deg, rgba(8, 24, 48, 0.98), rgba(3, 7, 20, 0.98));
+      position: relative;
+    }
+
+    .video-poster::before {
+      content: "";
+      position: absolute;
+      inset: 18px;
+      border-radius: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: inset 0 0 28px rgba(88, 246, 255, 0.14);
+    }
+
+    .play {
+      width: 86px;
+      height: 86px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, rgba(255,255,255,0.96), rgba(255,191,92,0.92));
+      color: #08162a;
+      box-shadow:
+        0 0 20px rgba(255, 191, 92, 0.65),
+        0 0 42px rgba(88, 246, 255, 0.24);
+      font-size: 36px;
+      padding-left: 6px;
+      z-index: 2;
+    }
+
+    .video-title-big {
+      position: absolute;
+      bottom: 70px;
+      left: 22px;
+      right: 22px;
+      text-align: center;
+      font-weight: 900;
+      text-transform: uppercase;
+      font-size: clamp(24px, 3vw, 38px);
+      letter-spacing: 0.03em;
+      text-shadow: 0 0 18px rgba(88, 246, 255, 0.55);
+      z-index: 2;
+    }
+
+    .badge {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      z-index: 3;
+      padding: 7px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #07101e;
+      background: linear-gradient(135deg, #9ffaff, #52e8ff);
+      box-shadow: 0 0 18px rgba(88, 246, 255, 0.32);
+    }
+
+    .video-card .badge {
+      background: linear-gradient(135deg, #ffe3a7, #ffb75a);
+      box-shadow: 0 0 18px rgba(255, 191, 92, 0.35);
+    }
+
+    .caption {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 44px 16px 15px;
+      background: linear-gradient(to top, rgba(0, 4, 12, 0.92), rgba(0, 4, 12, 0.62), transparent);
+      z-index: 2;
+    }
+
+    .caption h2 {
+      margin: 0;
+      font-size: 20px;
+      line-height: 1.15;
+      text-shadow: 0 0 12px rgba(0, 0, 0, 0.8);
+    }
+
+    .caption p {
+      margin: 6px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.25;
+    }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 22px;
+      background:
+        radial-gradient(circle at 20% 10%, rgba(88, 246, 255, 0.18), transparent 30%),
+        radial-gradient(circle at 80% 70%, rgba(255, 191, 92, 0.14), transparent 30%),
+        rgba(1, 4, 12, 0.92);
+      backdrop-filter: blur(8px);
+    }
+
+    .modal.open {
+      display: flex;
+    }
+
+    .modal-box {
+      width: min(1380px, 96vw);
+      max-height: 92vh;
+      position: relative;
+      border-radius: 24px;
+      border: 1px solid rgba(88, 246, 255, 0.46);
+      background: rgba(3, 12, 26, 0.92);
+      box-shadow:
+        0 0 36px rgba(88, 246, 255, 0.28),
+        0 0 70px rgba(255, 191, 92, 0.14);
+      overflow: hidden;
+    }
+
+    .modal-head {
+      min-height: 54px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 12px 16px 12px 20px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.11);
+      background: linear-gradient(90deg, rgba(88, 246, 255, 0.12), rgba(255, 191, 92, 0.08));
+    }
+
+    .modal-title {
+      font-weight: 900;
+      letter-spacing: 0.02em;
+      font-size: clamp(16px, 2vw, 22px);
+    }
+
+    .close {
+      width: 42px;
+      height: 42px;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      border-radius: 50%;
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.08);
+      cursor: pointer;
+      font-size: 26px;
+      line-height: 1;
+      transition: 0.18s ease;
+    }
+
+    .close:hover {
+      background: rgba(255, 191, 92, 0.92);
+      color: #06101f;
+      transform: rotate(90deg);
+    }
+
+    .modal-content {
+      padding: 14px;
+      max-height: calc(92vh - 55px);
+      overflow: auto;
+      display: grid;
+      place-items: center;
+    }
+
+    .modal-content img {
+      display: block;
+      max-width: 100%;
+      max-height: calc(92vh - 90px);
+      width: auto;
+      height: auto;
+      border-radius: 14px;
+      box-shadow: 0 0 22px rgba(0, 0, 0, 0.5);
+    }
+
+    .modal-content video {
+      display: block;
+      width: min(1180px, 100%);
+      max-height: calc(92vh - 90px);
+      border-radius: 16px;
+      background: #000;
+      box-shadow: 0 0 26px rgba(0, 0, 0, 0.55);
+    }
+
+    .hint {
+      margin: 26px auto 0;
+      max-width: 980px;
+      padding: 16px 18px;
+      border-radius: 20px;
+      border: 1px solid rgba(255, 191, 92, 0.28);
+      color: var(--muted);
+      background: rgba(5, 18, 36, 0.58);
+      text-align: center;
+      line-height: 1.45;
+      box-shadow: 0 0 22px rgba(255, 191, 92, 0.10);
+    }
+
+    .hint strong {
+      color: #ffe0a1;
+    }
+
+    @media (max-width: 1100px) {
+      .card,
+      .card.wide {
+        grid-column: span 6;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .page {
+        padding: 24px 12px 40px;
+      }
+
+      .grid {
+        gap: 14px;
+      }
+
+      .card,
+      .card.wide {
+        grid-column: span 12;
+        min-height: 220px;
+      }
+
+      .card img,
+      .video-poster {
+        min-height: 220px;
+      }
+
+      .caption h2 {
+        font-size: 18px;
+      }
+
+      .caption p {
+        font-size: 13px;
+      }
+
+      .modal {
+        padding: 10px;
+      }
+
+      .modal-box {
+        width: 100%;
+        max-height: 94vh;
+        border-radius: 18px;
+      }
+
+      .modal-content {
+        padding: 8px;
+      }
+
+      .modal-content img,
+      .modal-content video {
+        max-height: calc(94vh - 86px);
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="page">
+    <header>
+      <div class="kicker">🚀 экспресс-повторение для выпускников</div>
+      <h1>Производные предлоги</h1>
+      <p class="subtitle">
+        Открой нужную карточку, разверни правило крупно или запусти видео.
+        Всё в одном космическом пульте повторения.
+      </p>
+    </header>
+
+    <section class="toolbar" aria-label="Фильтр карточек">
+      <button class="filter-btn active" data-filter="all">Все</button>
+      <button class="filter-btn" data-filter="image">Картинки</button>
+      <button class="filter-btn" data-filter="video">Видео</button>
+    </section>
+
+    <section class="grid" id="grid">
+
+      <article class="card wide" data-type="image" data-title="Навстречу / на встречу" data-src="rule_navstrechu.jpg">
+        <span class="badge">картинка</span>
+        <img src="rule_navstrechu.jpg" alt="Навстречу и на встречу" />
+        <div class="caption">
+          <h2>Навстречу / на встречу</h2>
+          <p>Предлог и существительное с предлогом: к кому? с кем? кого? какую?</p>
+        </div>
+      </article>
+
+      <article class="card" data-type="image" data-title="Несмотря на / не смотря на" data-src="rule_nesmotr.png">
+        <span class="badge">картинка</span>
+        <img src="rule_nesmotr.png" alt="Несмотря на и не смотря на" />
+        <div class="caption">
+          <h2>Несмотря на / не смотря на</h2>
+          <p>Предлог против деепричастия: вопреки или буквально глазами?</p>
+        </div>
+      </article>
+
+      <article class="card" data-type="image" data-title="В заключение / в заключении / вследствие / в следствии" data-src="rule_vsledstv.png">
+        <span class="badge">картинка</span>
+        <img src="rule_vsledstv.png" alt="В заключение, в заключении, вследствие, в следствии" />
+        <div class="caption">
+          <h2>В заключение / в заключении</h2>
+          <p>Предлоги, существительные и наречие «впоследствии».</p>
+        </div>
+      </article>
+
+      <article class="card video-card" data-type="video" data-title="Видео 1" data-src="video11.mp4">
+        <span class="badge">видео</span>
+        <div class="video-poster">
+          <div class="play">▶</div>
+          <div class="video-title-big">Раздельно, на конце Е</div>
+        </div>
+        <div class="caption">
+          <h2>Видео 1</h2>
+          <p>Кликни, чтобы открыть и проиграть.</p>
+        </div>
+      </article>
+
+      <article class="card" data-type="image" data-title="Вместо / вслед — в место / в след" data-src="rule_vmesto1.jpg">
+        <span class="badge">картинка</span>
+        <img src="rule_vmesto1.jpg" alt="Вместо, вслед, в место, в след" />
+        <div class="caption">
+          <h2>Вместо / вслед</h2>
+          <p>Слитное и раздельное написание: замена, движение за, место, след.</p>
+        </div>
+      </article>
+
+      <article class="card wide" data-type="image" data-title="Насчёт / на счёт" data-src="rule_naschet.png">
+        <span class="badge">картинка</span>
+        <img src="rule_naschet.png" alt="Насчёт и на счёт" />
+        <div class="caption">
+          <h2>Насчёт / на счёт</h2>
+          <p>О чём-то, по поводу чего-то — или куда падают числа?</p>
+        </div>
+      </article>
+
+      <article class="card" data-type="image" data-title="Производные предлоги времени" data-src="rule_techenie.jpg">
+        <span class="badge">картинка</span>
+        <img src="rule_techenie.jpg" alt="Производные предлоги времени" />
+        <div class="caption">
+          <h2>Предлоги времени</h2>
+          <p>В течение, в продолжение, на протяжении и омонимичные существительные.</p>
+        </div>
+      </article>
+
+      <article class="card video-card" data-type="video" data-title="Видео 2" data-src="video12.mp4">
+        <span class="badge">видео</span>
+        <div class="video-poster">
+          <div class="play">▶</div>
+          <div class="video-title-big">Раздельно, на конце И</div>
+        </div>
+        <div class="caption">
+          <h2>Видео 2</h2>
+          <p>Кликни, чтобы открыть и проиграть.</p>
+        </div>
+      </article>
+
+      <article class="card wide" data-type="image" data-title="Ввиду / в виду" data-src="rule_vvidu1.jpg">
+        <span class="badge">картинка</span>
+        <img src="rule_vvidu1.jpg" alt="Ввиду и в виду" />
+        <div class="caption">
+          <h2>Ввиду / в виду</h2>
+          <p>Причина, видимость, ориентир и сочетание «иметь в виду».</p>
+        </div>
+      </article>
+
+      <article class="card" data-type="image" data-title="Вроде / в роде" data-src="rule_vrode.png">
+        <span class="badge">картинка</span>
+        <img src="rule_vrode.png" alt="Вроде и в роде" />
+        <div class="caption">
+          <h2>Вроде / в роде</h2>
+          <p>Предлог «наподобие» и существительное «род» с предлогом.</p>
+        </div>
+      </article>
+
+      <article class="card video-card" data-type="video" data-title="Видео 3" data-src="video13.mp4">
+        <span class="badge">видео</span>
+        <div class="video-poster">
+          <div class="play">▶</div>
+          <div class="video-title-big">ВБЛИЗИ и В СВЯЗИ</div>
+        </div>
+        <div class="caption">
+          <h2>Видео 3</h2>
+          <p>Кликни, чтобы открыть и проиграть.</p>
+        </div>
+      </article>
+
+      <article class="card" data-type="image" data-title="Раздельно, на конце Е" data-src="rasdelno1.jpg">
+        <span class="badge">картинка</span>
+        <img src="rasdelno1.jpg" alt="Раздельно, на конце Е" />
+        <div class="caption">
+          <h2>Раздельно, на конце Е</h2>
+          <p>В течение, в продолжение, в заключение, во избежание, по мере и другие.</p>
+        </div>
+      </article>
+
+      <article class="card video-card wide" data-type="video" data-title="Видео 4" data-src="video14.mp4">
+        <span class="badge">видео</span>
+        <div class="video-poster">
+          <div class="play">▶</div>
+          <div class="video-title-big">Раздельно</div>
+        </div>
+        <div class="caption">
+          <h2>Видео 4</h2>
+          <p>Кликни, чтобы открыть и проиграть.</p>
+        </div>
+      </article>
+
+    </section>
+
+    <div class="hint">
+      <strong>Подсказка:</strong> на компьютере можно закрывать окно клавишей <strong>Esc</strong>.
+      На телефоне — крестиком или касанием тёмного фона вокруг карточки.
+    </div>
+  </main>
+
+  <div class="modal" id="modal" aria-hidden="true">
+    <div class="modal-box" role="dialog" aria-modal="true">
+      <div class="modal-head">
+        <div class="modal-title" id="modalTitle">Карточка</div>
+        <button class="close" id="closeBtn" type="button" aria-label="Закрыть">×</button>
+      </div>
+      <div class="modal-content" id="modalContent"></div>
+    </div>
+  </div>
+
+  <script>
+    const cards = document.querySelectorAll(".card");
+    const modal = document.getElementById("modal");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalContent = document.getElementById("modalContent");
+    const closeBtn = document.getElementById("closeBtn");
+    const filterButtons = document.querySelectorAll(".filter-btn");
+
+    function openModal(card) {
+      const type = card.dataset.type;
+      const src = card.dataset.src;
+      const title = card.dataset.title || "Карточка";
+
+      modalTitle.textContent = title;
+      modalContent.innerHTML = "";
+
+      if (type === "image") {
+        const img = document.createElement("img");
+        img.src = src;
+        img.alt = title;
+        modalContent.appendChild(img);
+      }
+
+      if (type === "video") {
+        const video = document.createElement("video");
+        video.src = src;
+        video.controls = true;
+        video.autoplay = true;
+        video.playsInline = true;
+        video.preload = "metadata";
+        modalContent.appendChild(video);
+
+        setTimeout(() => {
+          video.play().catch(() => {});
+        }, 80);
+      }
+
+      modal.classList.add("open");
+      modal.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeModal() {
+      const video = modalContent.querySelector("video");
+
+      if (video) {
+        video.pause();
+        video.currentTime = 0;
+        video.removeAttribute("src");
+        video.load();
+      }
+
+      modal.classList.remove("open");
+      modal.setAttribute("aria-hidden", "true");
+      modalContent.innerHTML = "";
+      document.body.style.overflow = "";
+    }
+
+    cards.forEach(card => {
+      card.addEventListener("click", () => openModal(card));
+    });
+
+    closeBtn.addEventListener("click", closeModal);
+
+    modal.addEventListener("click", event => {
+      if (event.target === modal) {
+        closeModal();
+      }
+    });
+
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape" && modal.classList.contains("open")) {
+        closeModal();
+      }
+    });
+
+    filterButtons.forEach(button => {
+      button.addEventListener("click", () => {
+        const filter = button.dataset.filter;
+
+        filterButtons.forEach(btn => btn.classList.remove("active"));
+        button.classList.add("active");
+
+        cards.forEach(card => {
+          const type = card.dataset.type;
+          const show = filter === "all" || filter === type;
+          card.style.display = show ? "" : "none";
+        });
+      });
+    });
+  </script>
+</body>
+</html>
